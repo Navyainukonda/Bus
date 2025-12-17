@@ -1,0 +1,178 @@
+ 
+<nav class="navbar navbar-expand-lg shadow-sm"
+     style="background-color: #c9ced4; padding: 1rem 0;">
+  <div class="container">
+
+    <!-- LOGO -->
+    <a class="navbar-brand d-flex align-items-center" [routerLink]="['/search']">
+      <img src="https://s3.rdbuz.com/Images/rdc/rdc-redbus-logo.webp"
+           alt="logo"
+           style="width: 5rem;">
+    </a>
+
+    <!-- TRUSTED TEXT -->
+    <div class="d-none d-lg-flex flex-column text-dark ms-3">
+      <span style="font-size: 0.9rem;">Trusted by</span>
+      <span style="font-size: 1.2rem; font-weight: 700;">5 Crore+ Travellers</span>
+    </div>
+
+    <!-- MOBILE TOGGLER -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- NAV LINKS -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        <li class="nav-item mx-2">
+          <a class="nav-link fw-semibold" [routerLink]="['/search']">
+            <i class="bi bi-bus me-1"></i> Buses
+          </a>
+        </li>
+
+        <li class="nav-item mx-2">
+          <a class="nav-link fw-semibold" [routerLink]="['/search']">
+            <i class="bi bi-train me-1"></i> Trains
+          </a>
+        </li>
+
+        <li class="nav-item mx-2">
+          <a class="nav-link fw-semibold" [routerLink]="['/search']">
+            <i class="bi bi-airplane me-1"></i> Flights
+          </a>
+        </li>
+
+        <li class="nav-item mx-2">
+          <a class="nav-link fw-semibold" [routerLink]="['/search']">
+            <i class="bi bi-building me-1"></i> Hotels
+          </a>
+        </li>
+
+        <li class="nav-item mx-2">
+          <a class="nav-link fw-semibold" [routerLink]="['/search']">
+            <i class="bi bi-gift me-1"></i> Offers
+          </a>
+        </li>
+
+        <li class="nav-item mx-2">
+          <a class="nav-link fw-semibold" [routerLink]="['/search']">
+            <i class="bi bi-ticket-perforated me-1"></i> Track Ticket
+          </a>
+        </li>
+
+        <li class="nav-item mx-2">
+          <a class="nav-link fw-semibold" [routerLink]="['/search']">
+            <i class="bi bi-headset me-1"></i> Need Help?
+          </a>
+        </li>
+
+        <!-- USER LOGGED IN -->
+        @if (loggedUserData) {
+          <li class="nav-item mx-2">
+            <a class="nav-link text-success fw-bold">
+              <i class="bi bi-person-circle me-1"></i> {{ loggedUserData.userName }}
+            </a>
+          </li>
+
+          <li class="nav-item mx-2">
+            <a class="nav-link text-danger fw-bold" (click)="logoff()">
+              <i class="bi bi-power me-1"></i> Log Off
+            </a>
+          </li>
+        }
+        @else {
+          <li class="nav-item mx-2">
+            <a class="nav-link text-danger fw-bold" (click)="openModel()">
+              <i class="bi bi-person me-1"></i> Login / Sign Up
+            </a>
+          </li>
+        }
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<router-outlet />
+
+<div class="modal" id="myModal">
+    <div class="modal-dialog">
+      <div class="modal-content"> 
+        <div class="modal-header">
+          <h4 class="modal-title">Sign In </h4>
+        </div> 
+        <div class="modal-body">
+            @if(isLoginForm) {
+                <form >
+                    <!-- Email input -->
+                    <div data-mdb-input-init class="form-outline mb-4">
+                      <label class="form-label" for="form2Example1">Email address</label>
+                      <input type="email" id="form2Example1" class="form-control" />
+                    </div>
+                  
+                    <!-- Password input -->
+                    <div data-mdb-input-init class="form-outline mb-4">
+                      <label class="form-label" for="form2Example2">Password</label>
+                      <input type="password" id="form2Example2" class="form-control" />
+                    </div>
+                  
+                    <!-- 2 column grid layout for inline styling -->
+                    <div class="row mb-4">
+                      <div class="col d-flex justify-content-center">
+                        <!-- Checkbox -->
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" value="" id="form2Example31" checked />
+                          <label class="form-check-label" for="form2Example31"> Remember me </label>
+                        </div>
+                      </div> 
+                    </div>
+                  
+                    <!-- Submit button -->
+                    <button  type="button" (click)="onSignIn()" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block mb-4">Sign in</button>
+                  
+                    <!-- Register buttons -->
+                    <div class="text-center">
+                      <p>Not a member? <a (click)="isLoginForm = false" style="color: red; cursor: pointer;">Register</a></p> 
+                    </div>
+                  </form>
+            } @else { 
+                <form>
+                    <!-- Email input -->
+                    <div data-mdb-input-init class="form-outline mb-4">
+                      <input type="email" id="form2Example1" name="emailId" [(ngModel)]="registerObj.emailId" class="form-control" />
+                      <label class="form-label" for="form2Example1">Email address</label>
+                    </div>
+                    <div data-mdb-input-init class="form-outline mb-4">
+                        <input type="email" name="userName" [(ngModel)]="registerObj.userName" class="form-control" />
+                        <label class="form-label" for="form2Example1">User Name </label>
+                      </div>
+                      <div data-mdb-input-init class="form-outline mb-4">
+                        <input type="email" name="fullName" [(ngModel)]="registerObj.fullName" class="form-control" />
+                        <label class="form-label" for="form2Example1">Full  Name </label>
+                      </div>
+                    <!-- Password input -->
+                    <div data-mdb-input-init class="form-outline mb-4">
+                      <input type="password" name="password" [(ngModel)]="registerObj.password" class="form-control" />
+                      <label class="form-label" for="form2Example2">Password</label>
+                    </div> 
+                  
+                    <!-- Submit button -->
+                    <button  type="button" (click)="onRegister()" data-mdb-ripple-init class="btn btn-primary btn-block mb-4">Register</button>
+                  
+                    <!-- Register buttons -->
+                    <div class="text-center">
+                      <p>Already a member? <a (click)="isLoginForm = true" style="color: red; cursor: pointer;">Login</a></p> 
+                    </div>
+                  </form>
+            }
+            
+              
+        </div> 
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal" (click)="closeModel()">Close</button>
+        </div> 
+      </div>
+    </div>
+  </div>
+  <router-outlet></router-outlet>
